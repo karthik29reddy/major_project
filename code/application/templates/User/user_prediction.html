@@ -1,0 +1,115 @@
+{% extends 'User/userbase.html' %}
+
+{% block contents %}
+<section id="user-prediction" class="section">
+  <div class="container" data-aos="fade-up">
+
+    <div class="section-header">
+      <h2 class="text-center mb-4">User Input for Prediction</h2>
+    </div>
+
+    {% if success %}
+      <div class="alert alert-success text-center" role="alert">
+        <strong>Prediction Result:</strong> {{ prediction }}
+      </div>
+    {% elif error %}
+      <div class="alert alert-danger text-center" role="alert">
+        <strong>Error:</strong> {{ error }}
+      </div>
+    {% endif %}
+
+    <form method="POST" class="row g-4">
+      {% csrf_token %}
+
+      <div class="col-md-6">
+        <label class="form-label">arp_hw_size:</label>
+        <input type="number" step="any" name="arp_hw_size" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">dns_qry_name:</label>
+        <input type="number" step="any" name="dns_qry_name" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">dns_qry_qu:</label>
+        <input type="number" step="any" name="dns_qry_qu" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">http_response:</label>
+        <input type="number" step="any" name="http_response" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">icmp_seq_le:</label>
+        <input type="number" step="any" name="icmp_seq_le" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">mqtt_conflag_cleansess:</label>
+        <input type="number" step="any" name="mqtt_conflag_cleansess" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">mqtt_hdrflags:</label>
+        <input type="number" step="any" name="mqtt_hdrflags" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">mqtt_topic_len:</label>
+        <input type="number" step="any" name="mqtt_topic_len" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">tcp_ack:</label>
+        <input type="number" step="any" name="tcp_ack" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">tcp_ack_raw:</label>
+        <input type="number" step="any" name="tcp_ack_raw" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">tcp_checksum:</label>
+        <input type="number" step="any" name="tcp_checksum" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">tcp_connection_fin:</label>
+        <input type="number" step="any" name="tcp_connection_fin" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">tcp_connection_rst:</label>
+        <input type="number" step="any" name="tcp_connection_rst" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">tcp_connection_synack:</label>
+        <input type="number" step="any" name="tcp_connection_synack" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">tcp_len:</label>
+        <input type="number" step="any" name="tcp_len" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">udp_stream:</label>
+        <input type="number" step="any" name="udp_stream" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">udp_time_delta:</label>
+        <input type="number" step="any" name="udp_time_delta" class="form-control" required>
+      </div>
+
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-primary px-4">Predict</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

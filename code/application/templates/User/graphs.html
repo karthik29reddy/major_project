@@ -1,0 +1,30 @@
+{% extends 'User/userbase.html' %}
+{% load static %}
+
+{% block contents %}
+<section id="graphs" class="section">
+  <div class="container" data-aos="fade-up">
+
+    <div class="section-header text-center mb-4">
+      <h2>Visual Graphs and Charts</h2>
+    </div>
+
+    {% if graph_images %}
+      <div class="row justify-content-center">
+        {% for img in graph_images %}
+          <div class="col-md-4 col-sm-6 mb-4 d-flex justify-content-center">
+            <div class="card shadow-sm border-0">
+              <img src="{% static img %}" class="card-img-top img-fluid rounded" alt="Graph {{ forloop.counter }}">
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-warning text-center" role="alert">
+        No graphs to display.
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

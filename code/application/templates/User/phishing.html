@@ -1,0 +1,23 @@
+{% extends 'User/userbase.html' %}
+{% load static %}
+
+{% block contents %}
+<div class="container mt-5">
+  <h2 class="mb-4">URL Phishing Prediction</h2>
+  <form method="post" action="{% url 'prediction' %}">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="url" class="form-label">Enter URL</label>
+      <input type="url" class="form-control" id="url" name="url" placeholder="https://example.com" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Predict</button>
+  </form>
+
+  {% if result %}
+  <div class="alert alert-info mt-4" role="alert">
+    <h4 class="alert-heading">Prediction Result</h4>
+    <p>The URL <code>{{ url }}</code> is predicted as <strong>{{ result }}</strong>.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
